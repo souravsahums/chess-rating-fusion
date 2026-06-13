@@ -23,7 +23,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Dict
 
 
 class TimeControl(str, Enum):
@@ -38,7 +37,7 @@ class TimeControl(str, Enum):
 # (chesscom_alpha, chesscom_beta, lichess_alpha, lichess_beta)
 # Source: see docs/citations.md (Lichess FAQ, Chess.com community regressions,
 # Reddit r/chess long-running comparisons).
-_DEFAULT_CALIBRATION_BY_TC: Dict[TimeControl, tuple] = {
+_DEFAULT_CALIBRATION_BY_TC: dict[TimeControl, tuple[float, float, float, float]] = {
     TimeControl.BULLET:    (150.0, 1.0, 400.0, 1.0),
     TimeControl.BLITZ:     (120.0, 1.0, 350.0, 1.0),
     TimeControl.RAPID:     (100.0, 1.0, 250.0, 1.0),
@@ -48,7 +47,7 @@ _DEFAULT_CALIBRATION_BY_TC: Dict[TimeControl, tuple] = {
 
 # Default fallback sigmas (per native scale) when a Rating supplies no sigma.
 # Deliberately conservative so a missing-sigma input contributes little.
-_DEFAULT_SIGMA_BY_TC: Dict[TimeControl, Dict[str, float]] = {
+_DEFAULT_SIGMA_BY_TC: dict[TimeControl, dict[str, float]] = {
     TimeControl.BULLET:    {"fide": 100.0, "chesscom": 100.0, "lichess": 100.0},
     TimeControl.BLITZ:     {"fide":  90.0, "chesscom":  90.0, "lichess":  90.0},
     TimeControl.RAPID:     {"fide":  80.0, "chesscom":  80.0, "lichess":  80.0},
@@ -72,7 +71,7 @@ class Calibration:
     lichess_beta: float = float("nan")
 
     @classmethod
-    def for_time_control(cls, tc: TimeControl) -> "Calibration":
+    def for_time_control(cls, tc: TimeControl) -> Calibration:
         a_c, b_c, a_l, b_l = _DEFAULT_CALIBRATION_BY_TC[tc]
         return cls(
             chesscom_alpha=a_c,
@@ -81,7 +80,7 @@ class Calibration:
             lichess_beta=b_l,
         )
 
-    def filled(self, tc: TimeControl) -> "Calibration":
+    def filled(self, tc: TimeControl) -> Calibration:
         """Return a Calibration with NaN slots filled from the TC defaults."""
         import math
 

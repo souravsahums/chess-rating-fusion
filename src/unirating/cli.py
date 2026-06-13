@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
-from typing import Optional, Sequence
+from collections.abc import Sequence
 
 from . import __version__
 from .calibration import TimeControl
@@ -12,7 +12,7 @@ from .fusion import fuse
 from .models import Prior, Rating
 
 
-def _maybe_rating(value: Optional[float], sigma: Optional[float]) -> Optional[Rating]:
+def _maybe_rating(value: float | None, sigma: float | None) -> Rating | None:
     if value is None:
         return None
     return Rating(value=value, sigma=sigma)
@@ -59,7 +59,7 @@ def _pct(x: float) -> str:
     return f"{100.0 * x:.0f}%"
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
     tc = TimeControl(args.time_control)

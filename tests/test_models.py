@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from dataclasses import FrozenInstanceError
 
 import pytest
 
@@ -21,7 +22,7 @@ class TestRating:
 
     def test_is_immutable(self) -> None:
         r = Rating(value=1500, sigma=60)
-        with pytest.raises(Exception):  # FrozenInstanceError
+        with pytest.raises(FrozenInstanceError):
             r.value = 1600  # type: ignore[misc]
 
     @pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf")])

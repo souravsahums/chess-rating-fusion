@@ -6,8 +6,8 @@ All models are immutable (frozen dataclasses) and validate on construction.
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Mapping, Optional, Tuple
 
 from .exceptions import InvalidRatingError
 
@@ -58,7 +58,7 @@ class Rating:
     """
 
     value: float
-    sigma: Optional[float] = None
+    sigma: float | None = None
     min_value: float = _DEFAULT_MIN_RATING
     max_value: float = _DEFAULT_MAX_RATING
 
@@ -125,12 +125,12 @@ class FusionResult:
     rating: float
     sigma: float
     contributions: Mapping[str, float] = field(default_factory=dict)
-    used_sources: Tuple[str, ...] = ()
+    used_sources: tuple[str, ...] = ()
     is_prior_only: bool = False
     prior: Prior = field(default_factory=Prior)
 
     @property
-    def ci95(self) -> Tuple[float, float]:
+    def ci95(self) -> tuple[float, float]:
         """The 95% credible interval, computed as mean +/- 1.96 sigma."""
         half = 1.96 * self.sigma
         return (self.rating - half, self.rating + half)

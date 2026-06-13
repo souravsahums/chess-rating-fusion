@@ -30,7 +30,6 @@ from unirating import (
     fuse,
 )
 
-
 # -- Worked example ---------------------------------------------------------
 
 def test_docs_worked_example_matches_proof() -> None:

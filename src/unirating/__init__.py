@@ -21,15 +21,15 @@ from .fusion import fuse
 from .models import FusionResult, Prior, Rating
 
 __all__ = [
-    "__version__",
-    "Rating",
-    "Prior",
     "Calibration",
-    "TimeControl",
     "FusionResult",
-    "fuse",
-    "UniratingError",
     "InvalidRatingError",
     "MissingSigmaWarning",
+    "Prior",
     "ProvisionalRatingWarning",
+    "Rating",
+    "TimeControl",
+    "UniratingError",
+    "__version__",
+    "fuse",
 ]

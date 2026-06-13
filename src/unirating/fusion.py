@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import math
 import warnings
-from typing import Dict, List, Optional
 
 from .calibration import Calibration, TimeControl, default_sigma
 from .exceptions import (
@@ -54,12 +53,12 @@ def _coerce_sigma(
 
 def fuse(
     *,
-    fide: Optional[Rating] = None,
-    chesscom: Optional[Rating] = None,
-    lichess: Optional[Rating] = None,
+    fide: Rating | None = None,
+    chesscom: Rating | None = None,
+    lichess: Rating | None = None,
     time_control: TimeControl = TimeControl.RAPID,
-    prior: Optional[Prior] = None,
-    calibration: Optional[Calibration] = None,
+    prior: Prior | None = None,
+    calibration: Calibration | None = None,
 ) -> FusionResult:
     """Fuse up to three ratings into a single FIDE-scale rating.
 
@@ -111,8 +110,8 @@ def fuse(
     w_total = prior.precision
     wx_total = prior.mu * prior.precision
 
-    per_source_weight: Dict[str, float] = {"prior": prior.precision}
-    used_sources: List[str] = []
+    per_source_weight: dict[str, float] = {"prior": prior.precision}
+    used_sources: list[str] = []
 
     if fide is not None:
         sigma = _coerce_sigma("fide", fide, time_control)
