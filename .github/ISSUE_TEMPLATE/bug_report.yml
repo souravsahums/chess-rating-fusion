@@ -1,0 +1,91 @@
+name: Bug report
+description: Report incorrect output, a crash, or behavior that contradicts the docs.
+title: "bug: <one-line summary>"
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug. Please fill out every
+        section — incomplete reports will be closed and asked to refile.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight
+      options:
+        - label: I have searched [existing issues](https://github.com/souravsahums/unirating/issues?q=) (open and closed) and this is not a duplicate.
+          required: true
+        - label: I am on the latest released version (`pip install --upgrade unirating`).
+          required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: unirating version
+      description: Output of `python -c "import unirating; print(unirating.__version__)"`
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      description: Output of `python --version`
+      placeholder: "Python 3.12.4"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Windows 11 / macOS 14.5 / Ubuntu 24.04"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: |
+        The exact code or CLI invocation that triggers the bug. Strip it down
+        to the smallest possible example.
+      render: python
+      placeholder: |
+        from unirating import Rating, TimeControl, fuse
+        result = fuse(
+            fide=Rating(value=1850, sigma=40),
+            chesscom=Rating(value=1900, sigma=80),
+            time_control=TimeControl.RAPID,
+        )
+        print(result.rating, result.sigma)
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: |
+        What actually happened? For exceptions, paste the full traceback.
+        For numerical bugs, paste the exact output number and explain why
+        it looks wrong (e.g. "1838 ± 31 expected, got 2400 ± 5").
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Anything else worth mentioning — calibration tweaks, custom priors, etc.

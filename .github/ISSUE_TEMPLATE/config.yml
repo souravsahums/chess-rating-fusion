@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or usage help
+    url: https://github.com/souravsahums/unirating/discussions
+    about: Please ask usage questions, math questions, or open-ended discussions in GitHub Discussions instead of the issue tracker.
+  - name: Security vulnerability
+    url: mailto:souravsahu@duck.com
+    about: Do NOT file security issues publicly. Email the maintainer directly.
