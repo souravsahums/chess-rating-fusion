@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   invalid inputs, custom priors, custom calibration.
 - Default per-time-control calibration constants
   (Bullet / Blitz / Rapid / Classical).
-- Command-line interface (`chess-rating-fusion`).
+- Command-line interface (`unirating`).
 - Full mathematical derivation with proof (MLE, Gauss–Markov, Bayes).
 - Citations document.
 - Test suite (unit + property-based via Hypothesis).

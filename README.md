@@ -1,4 +1,4 @@
-# chess-rating-fusion
+# unirating
 
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -17,7 +17,7 @@ Citations: [docs/citations.md](docs/citations.md).
 ## Install
 
 ```bash
-pip install chess-rating-fusion
+pip install unirating
 ```
 
 Zero runtime dependencies. Python 3.9+.
@@ -27,7 +27,7 @@ Zero runtime dependencies. Python 3.9+.
 ## Quick start
 
 ```python
-from chess_rating_fusion import Rating, TimeControl, fuse
+from unirating import Rating, TimeControl, fuse
 
 result = fuse(
     fide       = Rating(value=1820, sigma=60),   # FIDE Rapid, settled
@@ -45,7 +45,7 @@ print(result.contributions) # per-source weight share, sums to 1.0
 A player with no ratings at all:
 
 ```python
-from chess_rating_fusion import fuse, TimeControl
+from unirating import fuse, TimeControl
 
 result = fuse(time_control=TimeControl.RAPID)
 print(result.rating)  # 1500.0  (prior mean — the "base rating")
@@ -56,7 +56,7 @@ print(result.is_prior_only)  # True
 Lichess gives you the RD directly via API — pass it in. If you only have the rating number, the package will use a sensible default $\sigma$ but you should treat the result as approximate:
 
 ```python
-from chess_rating_fusion import Rating, TimeControl, fuse
+from unirating import Rating, TimeControl, fuse
 
 result = fuse(
     lichess = Rating(value=1850),   # sigma=None → default used + warning
@@ -70,20 +70,20 @@ result = fuse(
 
 | Module | Purpose |
 |---|---|
-| [`chess_rating_fusion.fuse`](src/chess_rating_fusion/fusion.py) | The main entry point — call this. |
-| [`chess_rating_fusion.Rating`](src/chess_rating_fusion/models.py) | Immutable `(value, sigma)` measurement. |
-| [`chess_rating_fusion.Prior`](src/chess_rating_fusion/models.py) | Gaussian prior over latent skill. Defaults to $\mathcal N(1500, 350^2)$. |
-| [`chess_rating_fusion.Calibration`](src/chess_rating_fusion/calibration.py) | Affine map source ↔ FIDE. Defaults per time control. |
-| [`chess_rating_fusion.TimeControl`](src/chess_rating_fusion/calibration.py) | `BULLET`, `BLITZ`, `RAPID`, `CLASSICAL`. |
-| [`chess_rating_fusion.FusionResult`](src/chess_rating_fusion/models.py) | `(rating, sigma, ci95, contributions, used_sources, …)`. |
-| `chess-rating-fusion` (CLI) | One-shot fusion from the shell. |
+| [`unirating.fuse`](src/unirating/fusion.py) | The main entry point — call this. |
+| [`unirating.Rating`](src/unirating/models.py) | Immutable `(value, sigma)` measurement. |
+| [`unirating.Prior`](src/unirating/models.py) | Gaussian prior over latent skill. Defaults to $\mathcal N(1500, 350^2)$. |
+| [`unirating.Calibration`](src/unirating/calibration.py) | Affine map source ↔ FIDE. Defaults per time control. |
+| [`unirating.TimeControl`](src/unirating/calibration.py) | `BULLET`, `BLITZ`, `RAPID`, `CLASSICAL`. |
+| [`unirating.FusionResult`](src/unirating/models.py) | `(rating, sigma, ci95, contributions, used_sources, …)`. |
+| `unirating` (CLI) | One-shot fusion from the shell. |
 
 ---
 
 ## CLI
 
 ```bash
-chess-rating-fusion \
+unirating \
   --fide 1820 --fide-sigma 60 \
   --chesscom 1950 --chesscom-rd 55 \
   --lichess 2100 --lichess-rd 50 \
@@ -125,7 +125,7 @@ over whatever subset $S$ of sources is present. With no sources, the formula col
 Source: published community regressions (see [docs/citations.md](docs/citations.md)). You can override per call:
 
 ```python
-from chess_rating_fusion import Calibration, fuse
+from unirating import Calibration, fuse
 
 custom = Calibration(chesscom_alpha=80, lichess_alpha=300)
 result = fuse(..., calibration=custom)
@@ -155,9 +155,9 @@ See [tests/](tests/) for the formal coverage.
 If you use this package in academic work, please cite:
 
 ```bibtex
-@software{sahu_chess_rating_fusion_2026,
+@software{sahu_unirating_2026,
   author  = {Sahu, Sourav},
-  title   = {chess-rating-fusion: Bayesian inverse-variance fusion of FIDE,
+  title   = {unirating: Bayesian inverse-variance fusion of FIDE,
              Chess.com and Lichess ratings},
   year    = {2026},
   url     = {https://github.com/souravsahums/chess-rating-fusion},
@@ -165,7 +165,7 @@ If you use this package in academic work, please cite:
 }
 ```
 
-Plain text: Sahu, S. (2026). *chess-rating-fusion: Bayesian inverse-variance fusion of FIDE, Chess.com and Lichess ratings* (v0.1.0) [Computer software]. https://github.com/souravsahums/chess-rating-fusion
+Plain text: Sahu, S. (2026). *unirating: Bayesian inverse-variance fusion of FIDE, Chess.com and Lichess ratings* (v0.1.0) [Computer software]. https://github.com/souravsahums/chess-rating-fusion
 
 ---
 

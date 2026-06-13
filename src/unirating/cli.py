@@ -1,4 +1,4 @@
-"""Command-line interface for chess-rating-fusion."""
+"""Command-line interface for unirating."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def _maybe_rating(value: Optional[float], sigma: Optional[float]) -> Optional[Ra
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="chess-rating-fusion",
+        prog="unirating",
         description=(
             "Fuse FIDE, Chess.com and Lichess ratings into a single FIDE-scale "
             "rating using Bayesian inverse-variance weighting."

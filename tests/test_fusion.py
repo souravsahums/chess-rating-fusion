@@ -19,7 +19,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from chess_rating_fusion import (
+from unirating import (
     Calibration,
     InvalidRatingError,
     MissingSigmaWarning,

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.21"]
 build-backend = "hatchling.build"
 
 [project]
-name = "chess-rating-fusion"
+name = "unirating"
 version = "0.1.0"
 description = "Bayesian inverse-variance fusion of FIDE, Chess.com and Lichess ratings into a single FIDE-scale rating."
 readme = "README.md"
@@ -60,7 +60,7 @@ dev = [
 ]
 
 [project.scripts]
-chess-rating-fusion = "chess_rating_fusion.cli:main"
+unirating = "unirating.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/souravsahums/chess-rating-fusion"
@@ -69,11 +69,11 @@ Issues = "https://github.com/souravsahums/chess-rating-fusion/issues"
 Source = "https://github.com/souravsahums/chess-rating-fusion"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/chess_rating_fusion"]
+packages = ["src/unirating"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "src/chess_rating_fusion",
+    "src/unirating",
     "tests",
     "docs",
     "examples",
@@ -89,7 +89,7 @@ testpaths = ["tests"]
 filterwarnings = ["error"]
 
 [tool.coverage.run]
-source = ["chess_rating_fusion"]
+source = ["unirating"]
 branch = true
 
 [tool.coverage.report]

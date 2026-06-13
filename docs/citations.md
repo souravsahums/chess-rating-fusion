@@ -31,7 +31,7 @@ The math in this package is classical; what is novel is the application to chess
 
 ## 2. Cross-platform rating comparisons (defaults for $\alpha, \beta$)
 
-There is no single authoritative regression. The defaults in `chess_rating_fusion/calibration.py` are consensus values from the following long-running community sources, cross-checked against each other:
+There is no single authoritative regression. The defaults in `unirating/calibration.py` are consensus values from the following long-running community sources, cross-checked against each other:
 
 - **Lichess FAQ** — *"What about my Lichess rating compared to others?"*
   <https://lichess.org/faq#rating-comparison>
@@ -112,12 +112,12 @@ If you suspect the Gaussian-noise assumption is too tight (e.g. one source is cl
 
 ## Citation of this package
 
-If you use `chess-rating-fusion` in academic work, please cite:
+If you use `unirating` in academic work, please cite:
 
 ```bibtex
-@software{sahu_chess_rating_fusion_2026,
+@software{sahu_unirating_2026,
   author = {Sahu, Sourav},
-  title  = {chess-rating-fusion: Bayesian inverse-variance fusion of FIDE,
+  title  = {unirating: Bayesian inverse-variance fusion of FIDE,
             Chess.com and Lichess ratings},
   year   = {2026},
   url    = {https://github.com/souravsahums/chess-rating-fusion},

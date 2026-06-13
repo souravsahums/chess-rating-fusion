@@ -6,7 +6,7 @@ import math
 
 import pytest
 
-from chess_rating_fusion import FusionResult, InvalidRatingError, Prior, Rating
+from unirating import FusionResult, InvalidRatingError, Prior, Rating
 
 
 class TestRating:

@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from chess_rating_fusion.cli import main
+from unirating.cli import main
 
 
 def test_cli_no_args_returns_prior(capsys: pytest.CaptureFixture[str]) -> None:

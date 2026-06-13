@@ -1,13 +1,13 @@
-"""Exception and warning types raised by chess_rating_fusion."""
+"""Exception and warning types raised by unirating."""
 
 from __future__ import annotations
 
 
-class ChessRatingFusionError(Exception):
+class UniratingError(Exception):
     """Base class for all errors raised by this package."""
 
 
-class InvalidRatingError(ChessRatingFusionError, ValueError):
+class InvalidRatingError(UniratingError, ValueError):
     """Raised when a Rating or Prior contains an invalid value.
 
     Cases:

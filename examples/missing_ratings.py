@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import warnings
 
-from chess_rating_fusion import (
+from unirating import (
     MissingSigmaWarning,
     Prior,
     Rating,

@@ -6,7 +6,7 @@ Run from the repo root:
 
 from __future__ import annotations
 
-from chess_rating_fusion import Rating, TimeControl, fuse
+from unirating import Rating, TimeControl, fuse
 
 
 def main() -> None:

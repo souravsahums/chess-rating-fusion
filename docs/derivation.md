@@ -1,8 +1,8 @@
-# Derivation and Proof — `chess-rating-fusion`
+# Derivation and Proof — `unirating`
 
 A mathematically derived formula that fuses up to three rating sources (FIDE, Chess.com, Lichess) into a single number on a common scale (FIDE), with a principled fallback when one or more ratings are missing.
 
-This document is the reference for the implementation in [`src/chess_rating_fusion/`](../src/chess_rating_fusion/). See [citations.md](citations.md) for sources.
+This document is the reference for the implementation in [`src/unirating/`](../src/unirating/). See [citations.md](citations.md) for sources.
 
 ---
 
@@ -161,7 +161,7 @@ $$
 
 $\mathbb{1}_X$ is 1 if rating $X$ is available, 0 otherwise.
 
-This formula is exactly what `chess_rating_fusion.fuse()` computes — see [`src/chess_rating_fusion/fusion.py`](../src/chess_rating_fusion/fusion.py).
+This formula is exactly what `unirating.fuse()` computes — see [`src/unirating/fusion.py`](../src/unirating/fusion.py).
 
 ---
 
@@ -301,7 +301,7 @@ def unified_rating(ratings: dict[str, Rating]) -> tuple[float, float]:
     return wx_sum / w_sum, math.sqrt(1.0 / w_sum)
 ```
 
-The full implementation in [`src/chess_rating_fusion/fusion.py`](../src/chess_rating_fusion/fusion.py) adds: input validation, per-time-control defaults, warnings for missing-sigma and provisional ratings, calibration overrides, and a richer return type with per-source contributions.
+The full implementation in [`src/unirating/fusion.py`](../src/unirating/fusion.py) adds: input validation, per-time-control defaults, warnings for missing-sigma and provisional ratings, calibration overrides, and a richer return type with per-source contributions.
 
 ---
 

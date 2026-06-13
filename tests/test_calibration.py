@@ -6,8 +6,8 @@ import math
 
 import pytest
 
-from chess_rating_fusion import Calibration, TimeControl
-from chess_rating_fusion.calibration import default_sigma
+from unirating import Calibration, TimeControl
+from unirating.calibration import default_sigma
 
 
 class TestTimeControl:
