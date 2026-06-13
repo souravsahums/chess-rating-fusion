@@ -12,9 +12,13 @@ are especially welcome.
 
 ## Code of conduct
 
-Be kind, be specific, be patient. Assume good faith. Critique code, not
-people. Maintainers reserve the right to lock or remove conversations that
-violate this principle.
+This project follows the [Contributor Covenant v2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
+By participating you are expected to uphold it. See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+for the short version and how to report issues.
+
+In short: be kind, be specific, be patient. Assume good faith. Critique
+code, not people. Maintainers reserve the right to lock or remove
+conversations that violate this principle.
 
 ---
 
@@ -92,6 +96,10 @@ and inspect the diff before committing.
 For numerical changes, add a property-based test under [tests/test_fusion.py](tests/test_fusion.py)
 when reasonable — the existing Hypothesis strategies are a good starting
 point.
+
+If your change is user-visible, add a bullet under the `## [Unreleased]`
+section of [CHANGELOG.md](CHANGELOG.md). When the next release is cut,
+that section gets renamed to the new version number.
 
 ---
 
