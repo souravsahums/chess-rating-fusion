@@ -120,7 +120,7 @@ If you use `unirating` in academic work, please cite:
   title  = {unirating: Bayesian inverse-variance fusion of FIDE,
             Chess.com and Lichess ratings},
   year   = {2026},
-  url    = {https://github.com/souravsahums/chess-rating-fusion},
+  url    = {https://github.com/souravsahums/unirating},
   version= {0.1.0},
 }
 ```

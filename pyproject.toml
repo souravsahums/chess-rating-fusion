@@ -63,10 +63,10 @@ dev = [
 unirating = "unirating.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/souravsahums/chess-rating-fusion"
-Documentation = "https://github.com/souravsahums/chess-rating-fusion#readme"
-Issues = "https://github.com/souravsahums/chess-rating-fusion/issues"
-Source = "https://github.com/souravsahums/chess-rating-fusion"
+Homepage = "https://github.com/souravsahums/unirating"
+Documentation = "https://github.com/souravsahums/unirating#readme"
+Issues = "https://github.com/souravsahums/unirating/issues"
+Source = "https://github.com/souravsahums/unirating"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/unirating"]
