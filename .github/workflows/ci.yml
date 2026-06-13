@@ -1,0 +1,57 @@
+name: CI
+
+# Runs the full quality gate (ruff, mypy --strict, pytest) on every PR
+# targeting main and every push to main. The release workflow runs an
+# equivalent gate on tags; this one exists so branch protection has a
+# required status check (`quality-gate`) that is exercised continuously,
+# not only at release time.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    name: Quality gate (ruff, mypy, pytest)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install project + dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Ruff
+        run: python -m ruff check src tests
+
+      - name: Mypy (strict)
+        # mypy 1.18+ dropped python_version="3.9" support, so we pin the
+        # mypy target to 3.10 in pyproject.toml. Skip mypy on the 3.9
+        # matrix leg — runtime is still verified on 3.9 by pytest, and
+        # type-checking only needs to pass on one supported version.
+        if: matrix.python-version != '3.9'
+        run: python -m mypy src
+
+      - name: Pytest
+        run: python -m pytest -q
