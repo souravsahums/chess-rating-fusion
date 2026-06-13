@@ -22,7 +22,7 @@ keywords = [
     "sensor-fusion",
 ]
 authors = [
-    { name = "chess-rating-fusion contributors" },
+    { name = "Sourav Sahu", email = "souravsahu@duck.com" },
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

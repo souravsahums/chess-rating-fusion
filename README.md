@@ -3,6 +3,8 @@
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+> Author: **Sourav Sahu** ([@souravsahums](https://github.com/souravsahums))
+
 Bayesian inverse-variance **fusion** of a player's **FIDE**, **Chess.com** and **Lichess** ratings into a single number on the **FIDE scale**, with proper handling of missing ratings, calibrated per time control.
 
 The estimator is the **maximum-likelihood / Best Linear Unbiased Estimator** (Gauss–Markov) when all sources are present, and the **posterior mean of a Gaussian–Gaussian Bayesian model** when one or more sources are missing — so a player with no ratings at all gracefully degrades to the population prior (the "base rating") rather than crashing.
@@ -148,6 +150,25 @@ See [tests/](tests/) for the formal coverage.
 
 ---
 
+## Citation
+
+If you use this package in academic work, please cite:
+
+```bibtex
+@software{sahu_chess_rating_fusion_2026,
+  author  = {Sahu, Sourav},
+  title   = {chess-rating-fusion: Bayesian inverse-variance fusion of FIDE,
+             Chess.com and Lichess ratings},
+  year    = {2026},
+  url     = {https://github.com/souravsahums/chess-rating-fusion},
+  version = {0.1.0},
+}
+```
+
+Plain text: Sahu, S. (2026). *chess-rating-fusion: Bayesian inverse-variance fusion of FIDE, Chess.com and Lichess ratings* (v0.1.0) [Computer software]. https://github.com/souravsahums/chess-rating-fusion
+
+---
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Copyright © 2026 Sourav Sahu.

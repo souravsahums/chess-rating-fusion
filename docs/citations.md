@@ -115,7 +115,8 @@ If you suspect the Gaussian-noise assumption is too tight (e.g. one source is cl
 If you use `chess-rating-fusion` in academic work, please cite:
 
 ```bibtex
-@software{chess_rating_fusion_2026,
+@software{sahu_chess_rating_fusion_2026,
+  author = {Sahu, Sourav},
   title  = {chess-rating-fusion: Bayesian inverse-variance fusion of FIDE,
             Chess.com and Lichess ratings},
   year   = {2026},
